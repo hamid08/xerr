@@ -18,6 +18,7 @@ func Map(err error) (int, *ApiError) {
 		return statusCode(xe.Type), &ApiError{
 			Type:    string(xe.Type),
 			Message: xe.Message,
+			Meta:    xe.Meta,
 		}
 	}
 
@@ -31,19 +32,14 @@ func statusCode(t xerr.ErrorType) int {
 	switch t {
 	case xerr.Validation:
 		return http.StatusBadRequest
-
 	case xerr.Unauthorized:
 		return http.StatusUnauthorized
-
 	case xerr.Forbidden:
 		return http.StatusForbidden
-
 	case xerr.NotFound:
 		return http.StatusNotFound
-
 	case xerr.Conflict:
 		return http.StatusConflict
-
 	default:
 		return http.StatusInternalServerError
 	}

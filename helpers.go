@@ -2,74 +2,29 @@ package xerr
 
 import "errors"
 
-func ValidationError(message string) error {
-	return Wrap(
-		errors.New(message),
-		Validation,
-		message,
-	)
+func ValidationError(msg string) error {
+	return Wrap(errors.New(msg), Validation, msg)
 }
 
-func UnauthorizedError(message string) error {
-	return Wrap(
-		errors.New(message),
-		Unauthorized,
-		message,
-	)
+func UnauthorizedError(msg string) error {
+	return Wrap(errors.New(msg), Unauthorized, msg)
 }
 
-func ForbiddenError(message string) error {
-	return Wrap(
-		errors.New(message),
-		Forbidden,
-		message,
-	)
+func ForbiddenError(msg string) error {
+	return Wrap(errors.New(msg), Forbidden, msg)
 }
 
-func NotFoundError(message string) error {
-	return Wrap(
-		errors.New(message),
-		NotFound,
-		message,
-	)
+func NotFoundError(msg string) error {
+	return Wrap(errors.New(msg), NotFound, msg)
 }
 
-func ConflictError(message string) error {
-	return Wrap(
-		errors.New(message),
-		Conflict,
-		message,
-	)
+func ConflictError(msg string) error {
+	return Wrap(errors.New(msg), Conflict, msg)
 }
 
 func InternalError(err error) error {
-	return Wrap(
-		err,
-		Internal,
-		err.Error(),
-	)
-}
-
-func WrapValidation(err error, message string) error {
-	return Wrap(err, Validation, message)
-}
-
-func WrapUnauthorized(err error, message string) error {
-	return Wrap(err, Unauthorized, message)
-}
-
-func WrapForbidden(err error, message string) error {
-	return Wrap(err, Forbidden, message)
-}
-
-func WrapNotFound(err error, message string) error {
-	return Wrap(err, NotFound, message)
-}
-
-func WrapConflict(err error, message string) error {
-	return Wrap(err, Conflict, message)
-}
-
-func WrapInternal(err error, message string) error {
-	return Wrap(err, Internal, message)
+	if err == nil {
+		return nil
+	}
+	return Wrap(err, Internal, err.Error())
 }

@@ -1,5 +1,7 @@
 package xerr
 
+type ErrorType string
+
 const (
 	Validation   ErrorType = "VALIDATION"
 	Unauthorized ErrorType = "UNAUTHORIZED"

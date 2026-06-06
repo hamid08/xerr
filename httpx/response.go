@@ -7,6 +7,7 @@ type ApiResponse[T any] struct {
 }
 
 type ApiError struct {
-	Type    string `json:"type"`
-	Message string `json:"message"`
+	Type    string         `json:"type"`
+	Message string         `json:"message"`
+	Meta    map[string]any `json:"meta,omitempty"`
 }
