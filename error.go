@@ -11,3 +11,7 @@ type Error struct {
 func (e *Error) Error() string {
 	return string(e.Type) + ": " + e.Message
 }
+
+func (e *Error) Unwrap() error {
+	return e.Err
+}

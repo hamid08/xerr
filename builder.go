@@ -1,10 +1,31 @@
 package xerr
 
 func New(err error) *Error {
+	if err == nil {
+		return nil
+	}
+
 	return &Error{
-		Err:     err,
-		Message: err.Error(),
 		Type:    Internal,
+		Message: err.Error(),
+		Err:     err,
+	}
+}
+
+func Wrap(
+	err error,
+	t ErrorType,
+	message string,
+) error {
+
+	if err == nil {
+		return nil
+	}
+
+	return &Error{
+		Type:    t,
+		Message: message,
+		Err:     err,
 	}
 }
 

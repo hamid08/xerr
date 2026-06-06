@@ -5,10 +5,18 @@ import (
 	"net/http"
 )
 
-func Write[T any](w http.ResponseWriter, data T, err error) {
-	w.Header().Set("Content-Type", "application/json")
+func Write[T any](
+	w http.ResponseWriter,
+	data T,
+	err error,
+) {
+	w.Header().Set(
+		"Content-Type",
+		"application/json",
+	)
 
 	if err != nil {
+
 		status, apiErr := Map(err)
 
 		w.WriteHeader(status)
@@ -31,4 +39,18 @@ func Write[T any](w http.ResponseWriter, data T, err error) {
 			Data:    &data,
 		},
 	)
+}
+
+func OK[T any](
+	w http.ResponseWriter,
+	data T,
+) {
+	Write(w, data, nil)
+}
+
+func Fail(
+	w http.ResponseWriter,
+	err error,
+) {
+	Write[any](w, nil, err)
 }

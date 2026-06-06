@@ -1,6 +1,7 @@
 package httpx
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/hamid08/xerr"
@@ -11,7 +12,9 @@ func Map(err error) (int, *ApiError) {
 		return http.StatusOK, nil
 	}
 
-	if xe, ok := err.(*xerr.Error); ok {
+	var xe *xerr.Error
+
+	if errors.As(err, &xe) {
 		return statusCode(xe.Type), &ApiError{
 			Type:    string(xe.Type),
 			Message: xe.Message,
