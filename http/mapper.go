@@ -1,26 +1,47 @@
 package httpx
 
-import "github.com/hamid08/xerr"
+import (
+	"net/http"
 
-func Map(err error) Response {
+	"github.com/hamid08/xerr"
+)
+
+func Map(err error) (int, *ApiError) {
 	if err == nil {
-		return Response{
-			Success: true,
-		}
+		return http.StatusOK, nil
 	}
 
 	if xe, ok := err.(*xerr.Error); ok {
-		return Response{
-			Success: false,
+		return statusCode(xe.Type), &ApiError{
 			Type:    string(xe.Type),
 			Message: xe.Message,
 		}
 	}
 
-	// fallback
-	return Response{
-		Success: false,
-		Type:    "INTERNAL",
+	return http.StatusInternalServerError, &ApiError{
+		Type:    string(xerr.Internal),
 		Message: err.Error(),
+	}
+}
+
+func statusCode(t xerr.ErrorType) int {
+	switch t {
+	case xerr.Validation:
+		return http.StatusBadRequest
+
+	case xerr.Unauthorized:
+		return http.StatusUnauthorized
+
+	case xerr.Forbidden:
+		return http.StatusForbidden
+
+	case xerr.NotFound:
+		return http.StatusNotFound
+
+	case xerr.Conflict:
+		return http.StatusConflict
+
+	default:
+		return http.StatusInternalServerError
 	}
 }

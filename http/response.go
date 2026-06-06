@@ -1,7 +1,12 @@
 package httpx
 
-type Response struct {
-	Success bool   `json:"success"`
-	Type    string `json:"type,omitempty"`
-	Message string `json:"message,omitempty"`
+type ApiResponse[T any] struct {
+	Success bool      `json:"success"`
+	Data    *T        `json:"data,omitempty"`
+	Error   *ApiError `json:"error,omitempty"`
+}
+
+type ApiError struct {
+	Type    string `json:"type"`
+	Message string `json:"message"`
 }
